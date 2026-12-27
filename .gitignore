@@ -6,3 +6,7 @@ build/
 dist/
 # Message batches contain customer names and VIN fragments. Never commit them.
 *.csv
+# API keys belong in environment variables. Never commit them.
+.env
+.env.*
+!.env.example
