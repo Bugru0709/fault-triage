@@ -6,6 +6,8 @@ build/
 dist/
 # Message batches contain customer names and VIN fragments. Never commit them.
 *.csv
+# The public schedule holds IDs, tags and slots only, with no customer or staff details.
+!/schedule.csv
 # API keys belong in environment variables. Never commit them.
 .env
 .env.*

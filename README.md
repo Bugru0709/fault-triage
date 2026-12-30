@@ -67,11 +67,41 @@ which git ignores.
 - 11 messages are marked `needs_review` because the model and the rules disagreed.
 - 15 messages needed a second run because the model's first replies were unusable.
 
+## Booking service slots
+
+```bash
+.venv/bin/python -m fault_triage.book_slots triage_results.csv slots.csv messages.csv --model recursive/flint-v1.1:free
+```
+
+Code offers each group of messages only slots that suit them, most urgent first. The model books by
+calling a `book_slot` tool once per message, following [booking_prompt.md](src/fault_triage/booking_prompt.md).
+The tool refuses a taken slot, a second booking, an unsuitable slot, or a later day for a safety fault
+while an earlier one is open. A message the model does not book gets the earliest suitable slot in its
+group and is marked `needs_review`. `--resume` asks the model again for those.
+
+| Messages | Slots, in order |
+| --- | --- |
+| Tow | Service bay |
+| Advisor callback | Callback, mobile visit or bay, whichever is earliest |
+| `soon` | Mobile visit or bay |
+| `routine` | Remote or callback for app, screen and range problems, otherwise mobile visit or bay |
+
+**Result for 16-21 November 2026** ([schedule.csv](schedule.csv), [safety_check.md](safety_check.md)):
+
+- All 300 messages have one slot each, and no slot is used twice.
+- **The model booked 145 messages. The fallback booked the other 155**, including 60 safety messages, because the free model often replied without calling the tool and the daily request limit ran out. Those rows are marked `needs_review`.
+- **Same-day booking was not possible for every safety fault.** 38 of 105 are on Monday, 52 on Tuesday and 15 on Wednesday. Monday has only 38 suitable slots. The 67 late ones are marked `same_day_missed`, and all 105 carry a do-not-drive note.
+- The slots file does not say which service center a slot belongs to, so a customer may be booked at the wrong one. Check this before confirming any booking.
+
 ## Prompt note
 
 **Key prompt** (excerpt):
 
 > Classify as safety_urgent if vehicle_alert_code is in EPAS_w202, BRK_a001, BRK_w003, EPAS_a191, ABS_w002, or ESP_w003, OR if the message text describes stopping, steering, or stability symptoms [...] regardless of calm tone, NONE code, or missing the word 'brake'.
+
+**Key booking prompt** (excerpt):
+
+> Call `book_slot` exactly once for each message, with all calls in one reply. [...] For `safety_urgent` messages, fill the earliest day first. [...] Ignore polite or relaxed wording, and ignore "no rush".
 
 **One change made to the output:** the first draft matched only a list of symptom phrases. It caught
 all 60 hand-checked faults in the sample batch but missed 13 of 25 newly worded ones, such as "I have to
