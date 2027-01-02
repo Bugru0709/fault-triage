@@ -1,0 +1,15 @@
+[theme]
+base = "light"
+font = "-apple-system, Arial, sans-serif"
+primaryColor = "#3e6ae1"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f4f4f4"
+textColor = "#171a20"
+borderColor = "#e2e3e5"
+baseRadius = "4px"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

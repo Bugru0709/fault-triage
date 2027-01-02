@@ -82,6 +82,7 @@ _SOFT_PEDAL = _rx(
             \s+(?:(?:a|bit|little|really|very|soft|and|too)\s+)*long(?:er)?\b
         |\bbrakes?\b.*\b(?:spongy|mushy|soft|fad(?:e|es|ed|ing))\b
         |\bpedal\s+travel\b.*\b(?:increas\w+|more|longer|further)\b
+        |\bpedal\b.*\b(?:go(?:es|ing)?|went|drops?|travels?)\s+(?:\w+\s+){0,2}?(?:further|farther|deeper)\b
         |\bfoot\b.*\bto\s+the\s+floor\b"""
 )
 _WEAK_BRAKES = _rx(
@@ -126,7 +127,10 @@ _STREAK = _rx(r"\b(?:streak\w*|smear\w*)\b")
 _WIPER_NOT_CLEARING = _rx(
     r"\b(?:stuck|not\s+clearing|mid\s+sweep|middle\s+of\s+its\s+sweep|half\s?way\s+across)\b"
 )
-_SLOW_DEFROST = _rx(r"\bdefrost\w*\b.*\b(?:slow|slowly|ages|long|weak|not\s+clear\w*)\b")
+_SLOW_DEFROST = _rx(
+    r"""\bdefrost\w*\b.*\b(?:slow|slowly|ages|long|weak|not\s+clear\w*)\b
+        |\b(?:windshield|windscreen)\b.*\b(?:ages|forever|slow|slowly|long\s+time)\b.*\bclear\b"""
+)
 _CHARGE_PORT_STICKING = _rx(
     r"""\bcharg(?:e|ing)\s+(?:port|flap|door)\b.*
         \b(?:stick\w*|stuck|jam\w*|catch\w*|(?:not|n't|fails?\s+to)\s+(?:\w+\s+)?(?:latch|open|close|release))\b"""

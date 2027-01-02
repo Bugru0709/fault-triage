@@ -88,6 +88,15 @@ def test_faults_that_never_say_brake(text):
     assert classify_message(text).urgency == "safety_urgent"
 
 
+def test_gaps_found_with_the_acceptance_messages():
+    # Like MSG-10309: a polite trip report with a long pedal near the end.
+    calm = "Lovely weekend trip! The pedal goes further down than before until the car slows. No rush."
+    assert_result(classify_message(calm), "safety_urgent", TOW)
+    # Like MSG-10303: slow defrosting without the word "defrost".
+    cold = "Heat is weak and the windshield takes ages to clear in the mornings."
+    assert_result(classify_message(cold, "HVAC_w003"), "soon", "priority_booking")
+
+
 def test_unlisted_brake_or_steering_wording_goes_to_an_advisor():
     result = classify_message("Steering clicks when I go round corners. No rush.")
     assert_result(result, "safety_urgent", ADVISOR)

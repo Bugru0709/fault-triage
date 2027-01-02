@@ -1,0 +1,99 @@
+/* Colours, corners and weights follow tesla.com. No logo or Tesla font is used. */
+:root {
+  --ink: #171a20;
+  --muted: #5c5e62;
+  --line: #e8e8e9;
+  --panel: #f4f4f4;
+  --blue: #3e6ae1;
+  --blue-soft: #eef2fd;
+  --red: #b3261e;
+}
+
+/* Hide Streamlit's own furniture. */
+[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stStatusWidget"],
+[data-testid="stDecoration"], [data-testid="InputInstructions"], footer { display: none !important; }
+
+.stApp, .stApp p, .stApp h1, .stApp input, .stApp textarea, .stApp button, .stApp [data-baseweb] {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif !important;
+}
+.stApp { -webkit-font-smoothing: antialiased; }
+.stMainBlockContainer { max-width: 1240px; padding: 56px 32px 64px; }
+.stMainBlockContainer .stVerticalBlock { gap: 0; }
+
+/* Title */
+.title { margin: 0 0 40px; }
+.title h1 { margin: 0; padding: 0; font-size: 40px; line-height: 48px; font-weight: 500; letter-spacing: 0; color: var(--ink); }
+.title p { margin: 8px 0 0; font-size: 17px; line-height: 24px; color: var(--muted); }
+
+/* Form */
+[data-testid="stForm"] { padding: 0; border: 0; }
+[data-testid="stForm"] .stVerticalBlock { gap: 20px; }
+[data-testid="stWidgetLabel"] p { font-size: 14px; font-weight: 500; color: var(--ink); }
+.stTextArea textarea { padding: 16px; font-size: 15px; line-height: 24px; color: var(--ink); }
+.stTextArea [data-baseweb], .stSelectbox [data-baseweb="select"] > div { border-color: transparent; background: var(--panel); }
+.stTextArea [data-baseweb]:focus-within, .stSelectbox [data-baseweb="select"] > div:focus-within { border-color: var(--blue); }
+.stFormSubmitButton button p { font-size: 14px; font-weight: 500; }
+.stFormSubmitButton button { width: 100%; min-height: 40px; border: 0; font-size: 14px; font-weight: 500; transition: background-color .2s; }
+.stFormSubmitButton button:hover { background: #3457b1; }
+.stFormSubmitButton button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* Panel: queue totals first, then the message just added */
+.panel { display: flex; flex-direction: column; justify-content: space-between; min-height: 380px; padding: 28px 32px; border-radius: 4px; background: var(--ink); color: #fff; }
+.panel p { margin: 0; }
+.panel small, .panel .why { font-size: 14px; line-height: 20px; color: #b4b6ba; }
+.level { font-size: 17px; line-height: 24px; font-weight: 500; }
+.panel .safety_urgent { color: #ff8f87; }
+.big { margin-top: 8px !important; font-size: 88px; line-height: 88px; font-weight: 500; letter-spacing: -2px; }
+.big span { margin-left: 16px; font-size: 17px; font-weight: 400; letter-spacing: 0; color: #b4b6ba; }
+.specs { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 24px 0 20px; }
+.specs strong { display: block; font-size: 20px; line-height: 28px; font-weight: 500; }
+.stop { font-size: 14px; line-height: 20px; color: var(--red); }
+.panel .stop { margin-top: 8px; color: #ff8f87; }
+.stop b { font-weight: 500; }
+.totals { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.totals strong { display: block; font-size: 34px; line-height: 44px; font-weight: 500; }
+
+.safety_urgent { color: var(--red); }
+.soon { color: var(--ink); }
+.routine { color: var(--muted); }
+
+/* Filter tabs and switches */
+.st-key-controls { margin-top: 56px; }
+.st-key-filter button { min-height: 40px; margin-right: 28px; padding: 0; border: 0; border-bottom: 2px solid transparent; border-radius: 0 !important; background: none !important; }
+.st-key-filter button p { font-size: 15px; font-weight: 500; color: var(--muted); }
+.st-key-filter button:hover p, .st-key-filter button[kind$="Active"] p { color: var(--ink); }
+.st-key-filter button[kind$="Active"] { border-bottom-color: var(--ink); }
+.st-key-controls .stColumn:not(:first-child) .stElementContainer, .st-key-controls [data-testid="stCheckbox"] { width: 100% !important; }
+.st-key-controls [data-testid="stCheckbox"] label { margin-left: auto; }
+.st-key-controls [data-testid="stCheckbox"] p { font-size: 14px; color: var(--muted); }
+
+/* Queue */
+.queue { border-top: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: 56px minmax(0, 1fr) 210px 190px 150px; column-gap: 24px; align-items: center; padding: 14px 16px 14px 0; font-size: 14px; line-height: 20px; color: var(--ink); }
+.compact .row { grid-template-columns: 56px repeat(4, minmax(0, 1fr)); }
+.head { padding: 12px 16px 12px 0; font-size: 13px; color: var(--muted); }
+.item { border-top: 1px solid var(--line); }
+.item summary { list-style: none; cursor: pointer; }
+.item summary::-webkit-details-marker { display: none; }
+.item summary:hover, .item[open] summary { background: #fafafa; }
+.item summary:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+.place { padding-left: 16px; font-size: 17px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.head .place { font-size: 13px; font-weight: 400; }
+.row b { font-weight: 500; }
+.row small { display: block; font-size: 13px; line-height: 20px; color: var(--muted); }
+.snippet { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.full { max-width: 75ch; padding: 4px 16px 24px 80px; font-size: 15px; line-height: 24px; color: var(--ink); }
+.full p { margin: 0 0 8px; }
+.full small { font-size: 13px; color: var(--muted); }
+.new, .new summary, .new summary:hover { background: var(--blue-soft) !important; }
+.none { padding: 48px 16px; color: var(--muted); }
+
+@media (max-width: 800px) {
+  .stMainBlockContainer { padding: 32px 16px 48px; }
+  .title h1 { font-size: 28px; line-height: 36px; }
+  .panel { min-height: 0; margin-top: 32px; padding: 24px; }
+  .head { display: none; }
+  .row, .compact .row { grid-template-columns: 44px minmax(0, 1fr); row-gap: 8px; }
+  .row > :nth-child(n + 3) { grid-column: 2; }
+  .full { padding-left: 16px; }
+}

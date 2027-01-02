@@ -93,6 +93,33 @@ group and is marked `needs_review`. `--resume` asks the model again for those.
 - **Same-day booking was not possible for every safety fault.** 38 of 105 are on Monday, 52 on Tuesday and 15 on Wednesday. Monday has only 38 suitable slots. The 67 late ones are marked `same_day_missed`, and all 105 carry a do-not-drive note.
 - The slots file does not say which service center a slot belongs to, so a customer may be booked at the wrong one. Check this before confirming any booking.
 
+## Morning queue page
+
+![The morning queue page with a calm message about a long brake pedal placed at number 54](docs/morning-queue.png)
+
+```bash
+.venv/bin/pip install -e '.[dev,page]'
+.venv/bin/streamlit run app.py
+```
+
+The page lists all 300 overnight messages. Paste a new one to get its tag, fix path and service slot,
+and its place in the queue.
+
+**Order:** most urgent first. Within the same urgency, tows come before advisor calls, then the
+oldest message, then the lowest message ID. Tone never counts.
+
+**Files it needs:** the message batch and the open slots file, read from `~/Downloads` under their
+original names or from the paths in `FAULT_MESSAGES_CSV` and `FAULT_SLOTS_CSV`, plus
+`triage_results.csv` and `schedule.csv` in this folder. Only `schedule.csv` is in the repo, because
+the others contain customer messages.
+
+- The screenshot shows acceptance message MSG-10309: a friendly trip note with no alert code that mentions the pedal going further down. It lands at 54 of 301, with the tows. Message text is switched off for the other rows.
+- All 18 hand-checked acceptance messages get the right safety result. The first version also did, but it gave MSG-10309 only an advisor call, and it tagged a slow-defrost message `routine`. Both rules were fixed after seeing those messages, so this is not a blind test.
+- Pasted messages are tagged by the rules alone, without the AI model, so nothing leaves the computer.
+- Only 20 slots were left after the 300 bookings, all on Friday and Saturday. Pasted messages are not saved when the page is closed.
+- Customer names and VINs are not shown. Names a customer types in the message itself are.
+- The colours follow tesla.com. This is not an official Tesla page.
+
 ## Prompt note
 
 **Key prompt** (excerpt):
@@ -102,6 +129,12 @@ group and is marked `needs_review`. `--resume` asks the model again for those.
 **Key booking prompt** (excerpt):
 
 > Call `book_slot` exactly once for each message, with all calls in one reply. [...] For `safety_urgent` messages, fill the earliest day first. [...] Ignore polite or relaxed wording, and ignore "no rush".
+
+**Key page prompts** (excerpts):
+
+> Build a live Streamlit page on top of your sorting script and service schedule. It lists all 300 overnight messages. Urgent safety ones first. [...] A paste box lets you drop in any message and get back its tag, fix path and service slot.
+
+> Make it Tesla-branded. Tesla's colors, vibe, etc. Check Tesla's own website. [...] Limit the abilities of Streamlit. It should have a designer's touch.
 
 **One change made to the output:** the first draft matched only a list of symptom phrases. It caught
 all 60 hand-checked faults in the sample batch but missed 13 of 25 newly worded ones, such as "I have to
